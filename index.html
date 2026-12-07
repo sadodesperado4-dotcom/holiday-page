@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🎄 Новогодний розыгрыш</title>
 <meta property="og:title" content="🎄 Новогодний розыгрыш — участвуй!">
-<meta property="og:description" content="Оставь имя и пункт выдачи — и поборись за подарок. С Новым годом!">
+<meta property="og:description" content="Ответь на три вопроса помощника Деда Мороза — и поборись за подарок. С Новым годом!">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,7 @@ body{
   color:var(--snow);
   min-height:100vh;
   overflow-x:hidden;
+  position:relative; /* сугроб прибит к низу страницы, а не экрана */
 }
 
 /* ===== фон: северное сияние и мерцание ===== */
@@ -72,11 +73,11 @@ body{
   animation:sway 2.8s ease-in-out infinite, blink 1.5s ease-in-out infinite;
   animation-delay:0s, var(--bd,0s);
 }
-.bulb::before{ /* ножка-цоколь */
+.bulb::before{
   content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);
   width:6px;height:7px;background:#9aa7c9;border-radius:2px;
 }
-.bulb::after{ /* фольга сверху */
+.bulb::after{
   content:'';position:absolute;top:1px;left:2px;right:2px;height:45%;
   background:linear-gradient(180deg,rgba(255,255,255,.75),transparent);
   border-radius:50% 50% 40% 40%;pointer-events:none;
@@ -92,8 +93,8 @@ body{
 /* ===== снег падает ===== */
 #snow{position:fixed;inset:0;pointer-events:none;z-index:20}
 
-/* ===== сугроб внизу ===== */
-.snowdrift{position:fixed;left:0;right:0;bottom:-2px;height:118px;z-index:22;pointer-events:none}
+/* ===== сугроб внизу страницы ===== */
+.snowdrift{position:absolute;left:0;right:0;bottom:0;height:118px;z-index:22;pointer-events:none}
 .snowdrift svg{position:absolute;inset:0;width:100%;height:100%}
 .snowdrift .flakes{position:absolute;inset:0}
 .snowdrift .flakes i{
@@ -132,77 +133,37 @@ h1 .gold{
 .lead{margin-top:18px;font-size:clamp(16px,2.6vw,19px);color:#cfe0ff;line-height:1.6}
 .lead b{color:var(--gold)}
 
-/* ===== ЕЛКА ===== */
+/* ===== ЕЛКА (SVG) ===== */
 .tree-stage{
   position:relative;width:280px;height:310px;margin:26px auto 0;
 }
 .tree{position:absolute;inset:0;animation:treeSway 5.5s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes treeSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes treeSway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.tree svg{width:100%;height:100%;display:block;overflow:visible}
 
-.star{
-  position:absolute;top:0;left:50%;width:48px;height:48px;transform:translateX(-50%);
-  background:radial-gradient(circle at 40% 35%, #fffbe8, var(--gold) 55%, var(--gold-deep));
-  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+.starP{
+  fill:url(#gStar);
+  transform-box:fill-box;transform-origin:center;
   animation:starPulse 2.1s ease-in-out infinite;
-  filter:drop-shadow(0 0 12px rgba(255,215,110,.95)) drop-shadow(0 0 34px rgba(255,190,60,.6));
+  filter:drop-shadow(0 0 12px rgba(255,215,110,.95)) drop-shadow(0 0 34px rgba(255,190,60,.55));
 }
-@keyframes starPulse{
-  0%,100%{transform:translateX(-50%) scale(1) rotate(0deg)}
-  50%{transform:translateX(-50%) scale(1.18) rotate(8deg)}
-}
+@keyframes starPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.16) rotate(9deg)}}
 
-.tier{
-  position:absolute;left:50%;transform:translateX(-50%);
-  clip-path:polygon(50% 0%,100% 100%,0% 100%);
-  background:linear-gradient(180deg,#1f9e5f 0%,#137a46 45%,#0c5c34 100%);
-}
-.tier::before{ /* снежная шапка на ветках */
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 26%);
-}
-.t1{top:44px;width:116px;height:76px}
-.t2{top:100px;width:170px;height:88px}
-.t3{top:166px;width:224px;height:100px}
+.snowline{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;opacity:.92}
 
-.trunk{
-  position:absolute;top:262px;left:50%;transform:translateX(-50%);
-  width:38px;height:30px;border-radius:4px 4px 0 0;
-  background:linear-gradient(90deg,#6b3f22,#8a5530 45%,#5a331b);
-}
-
-/* огоньки на ёлке */
 .lit{
-  position:absolute;width:9px;height:9px;border-radius:50%;
+  transform-box:fill-box;transform-origin:center;
   animation:twinkle 1.5s ease-in-out infinite;
 }
-@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
-.lit.r{background:#ff5b6e;box-shadow:0 0 10px 3px rgba(255,91,110,.95)}
-.lit.y{background:#ffd76e;box-shadow:0 0 10px 3px rgba(255,215,110,.95)}
-.lit.b{background:#5db6ff;box-shadow:0 0 10px 3px rgba(93,182,255,.95)}
-.lit.c{background:#7ef7ff;box-shadow:0 0 10px 3px rgba(126,247,255,.95)}
-.lit:nth-child(2n){animation-delay:.45s}
-.lit:nth-child(3n){animation-delay:.9s}
-.lit:nth-child(5n){animation-delay:1.25s}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+.lit.r{fill:#ff5b6e;filter:drop-shadow(0 0 7px rgba(255,91,110,.95))}
+.lit.y{fill:#ffd76e;filter:drop-shadow(0 0 7px rgba(255,215,110,.95))}
+.lit.b{fill:#5db6ff;filter:drop-shadow(0 0 7px rgba(93,182,255,.95))}
+.lit.c{fill:#7ef7ff;filter:drop-shadow(0 0 7px rgba(126,247,255,.95))}
 
-/* шары */
-.ball{
-  position:absolute;width:17px;height:17px;border-radius:50%;
-  transform-origin:top center;
-  animation:ballSwing 3.2s ease-in-out infinite;
-}
-.ball::before{
-  content:'';position:absolute;top:-8px;left:50%;width:1.5px;height:8px;
-  background:rgba(255,255,255,.55);transform:translateX(-50%);
-}
-.ball::after{
-  content:'';position:absolute;top:3px;left:4px;width:5px;height:5px;border-radius:50%;
-  background:rgba(255,255,255,.85);
-}
-.ball.rb{background:radial-gradient(circle at 35% 30%, #ffb3bd, #ff3b52 65%, #a80f26);box-shadow:0 0 10px rgba(255,60,82,.8)}
-.ball.gb{background:radial-gradient(circle at 35% 30%, #fff2c4, #ffc42e 65%, #c78a00);box-shadow:0 0 10px rgba(255,196,46,.8);animation-delay:.7s}
-.ball.bb{background:radial-gradient(circle at 35% 30%, #c9e6ff, #2e8bff 65%, #0f4fae);box-shadow:0 0 10px rgba(46,139,255,.8);animation-delay:1.3s}
-.ball.pb{background:radial-gradient(circle at 35% 30%, #eed4ff, #b45bff 65%, #6d1fc7);box-shadow:0 0 10px rgba(180,91,255,.8);animation-delay:1.9s}
-@keyframes ballSwing{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+.orn{transform-box:fill-box;transform-origin:50% 0%;animation:ballSwing 3.4s ease-in-out infinite}
+.orn line{stroke:rgba(255,255,255,.6);stroke-width:1.6}
+@keyframes ballSwing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 
 /* подставка: сугроб и подарки */
 .mound{
@@ -241,10 +202,12 @@ h1 .gold{
 @keyframes gleam{0%{left:-80%}55%,100%{left:130%}}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 50px rgba(255,180,40,.6)}
 .btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn.ghost{
   background:transparent;color:var(--ice);border:2px solid rgba(159,216,255,.5);box-shadow:none;
 }
 .btn.ghost::after{display:none}
+.btn.small{font-size:14px;padding:14px 30px}
 .cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
 /* ===== секции ===== */
@@ -257,11 +220,11 @@ h2 .em{display:inline-block;animation:wiggle 2.2s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 .sub{text-align:center;color:#9fb4de;margin-bottom:28px;font-size:15px}
 
-/* ===== форма ===== */
+/* ===== карточка-диалог с помощником ===== */
 .card{
   background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
   border:1px solid var(--card-border);border-radius:var(--radius);
-  padding:34px 30px;backdrop-filter:blur(14px);
+  padding:30px 26px;backdrop-filter:blur(14px);
   box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;overflow:hidden;
 }
 .card::before{
@@ -274,27 +237,75 @@ h2 .em{display:inline-block;animation:wiggle 2.2s ease-in-out infinite}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes spin{to{--a:360deg}}
 
-.field{margin-bottom:18px}
-.field label{display:block;font-weight:800;font-size:14px;margin-bottom:8px;color:#dce8ff}
-.field label small{font-weight:600;color:#8fa6d4}
+.chat-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.helper{
+  position:relative;width:92px;height:92px;flex-shrink:0;border-radius:50%;
+  border:3px solid rgba(255,215,110,.65);background:#12245c;overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.45), 0 0 26px rgba(255,215,110,.25);
+  animation:helperBob 3s ease-in-out infinite;
+}
+@keyframes helperBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.helper img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.helper .emo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px}
+
+.bubble{
+  position:relative;flex:1;min-height:86px;background:rgba(255,255,255,.96);color:#152048;
+  border-radius:8px 22px 22px 22px;padding:16px 20px;font-weight:700;font-size:16.5px;line-height:1.5;
+  display:flex;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.bubble::before{
+  content:'';position:absolute;left:-9px;top:22px;border:9px solid transparent;
+  border-right-color:rgba(255,255,255,.96);border-left:0;
+}
+.bubble.shake{animation:bubbleShake .45s ease}
+@keyframes bubbleShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.bubble-text{animation:qIn .4s ease}
+@keyframes qIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.typing{display:none;gap:5px;align-items:center;padding:4px 0}
+.typing.on{display:flex}
+.typing span{
+  width:9px;height:9px;border-radius:50%;background:#8fa6d4;
+  animation:tdot 1s ease-in-out infinite;
+}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+
+.prog{
+  text-align:center;font-size:13px;color:#8fa6d4;letter-spacing:.06em;margin-bottom:16px;
+  font-weight:700;text-transform:uppercase;
+}
+.prog b{color:var(--gold)}
+
+.field{display:none}
+.field.on{display:block;animation:qIn .4s ease}
 .field input,.field select,.field textarea{
   width:100%;padding:16px 18px;border-radius:16px;font-size:16px;font-family:'Manrope',sans-serif;
   background:rgba(5,10,30,.65);border:2px solid rgba(255,255,255,.14);color:#fff;outline:none;
   transition:border-color .2s, box-shadow .2s;
 }
-.field textarea{min-height:74px;resize:vertical}
+.field textarea{min-height:92px;resize:vertical}
 .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23ffd76e' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
 .field input:focus,.field select:focus,.field textarea:focus{
   border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,215,110,.18)
 }
 .field input::placeholder,.field textarea::placeholder{color:#6e82ad}
 .field.err input,.field.err textarea,.field.err select{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,91,110,.15)}
-.err-msg{display:none;color:var(--red);font-size:13px;margin-top:6px;font-weight:600}
+.err-msg{display:none;color:var(--red);font-size:13px;margin-top:8px;font-weight:600}
 .field.err .err-msg{display:block}
+.field .hint{font-size:13px;color:#8fa6d4;margin-top:8px}
 
-.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#b9c9ef;margin:6px 0 22px;cursor:pointer;line-height:1.5}
+/* финал: согласие + кнопка */
+.final{display:none}
+.final.on{display:block;animation:qIn .4s ease}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#b9c9ef;margin:4px 0 20px;cursor:pointer;line-height:1.5}
 .check input{width:22px;height:22px;accent-color:var(--gold);flex-shrink:0;margin-top:1px;cursor:pointer}
 .check a{color:var(--gold)}
+.check.err{color:var(--red)}
+
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:6px}
+#backBtn{visibility:hidden}
 
 /* ===== правила ===== */
 .rules{display:grid;gap:14px}
@@ -353,12 +364,17 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
 
 @media (max-width:520px){
   .wrap{padding-top:84px}
-  .card{padding:26px 18px}
+  .card{padding:22px 16px}
   .timer .cell{min-width:72px;padding:12px 8px}
   .timer .num{font-size:26px}
   .btn{width:100%;padding:18px 20px;font-size:16px}
   .cta{flex-direction:column}
   .tree-stage{transform:scale(.86);transform-origin:top center;margin-bottom:-36px}
+  .helper{width:72px;height:72px}
+  .helper .emo{font-size:36px}
+  .bubble{font-size:15px;padding:13px 15px}
+  .nav{flex-direction:column-reverse}
+  .nav .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
@@ -374,7 +390,7 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
 <!-- гирлянда сверху -->
 <div class="garland" id="garland"><div class="wire"></div></div>
 
-<!-- сугроб снизу -->
+<!-- сугроб внизу страницы -->
 <div class="snowdrift" aria-hidden="true">
   <svg viewBox="0 0 1440 118" preserveAspectRatio="none">
     <path fill="#c9dbf7" d="M0,64 C120,36 260,30 400,52 C540,74 640,92 780,74 C920,56 1040,26 1180,38 C1300,48 1380,72 1440,66 L1440,118 L0,118 Z"/>
@@ -403,40 +419,107 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
     <!-- ЁЛКА -->
     <div class="tree-stage" aria-hidden="true">
       <div class="tree">
-        <div class="star"></div>
-        <div class="tier t1">
-          <span class="lit r" style="left:34%;top:58%"></span>
-          <span class="lit y" style="left:62%;top:58%"></span>
-          <span class="lit c" style="left:48%;top:82%"></span>
-          <span class="ball rb" style="left:46%;top:70%"></span>
-        </div>
-        <div class="tier t2">
-          <span class="lit b" style="left:30%;top:52%"></span>
-          <span class="lit y" style="left:68%;top:52%"></span>
-          <span class="lit r" style="left:44%;top:44%"></span>
-          <span class="lit c" style="left:56%;top:66%"></span>
-          <span class="lit b" style="left:34%;top:76%"></span>
-          <span class="lit y" style="left:66%;top:78%"></span>
-          <span class="lit r" style="left:50%;top:90%"></span>
-          <span class="ball gb" style="left:36%;top:68%"></span>
-          <span class="ball bb" style="left:58%;top:84%"></span>
-        </div>
-        <div class="tier t3">
-          <span class="lit y" style="left:26%;top:56%"></span>
-          <span class="lit r" style="left:72%;top:56%"></span>
-          <span class="lit c" style="left:40%;top:46%"></span>
-          <span class="lit b" style="left:58%;top:46%"></span>
-          <span class="lit r" style="left:33%;top:76%"></span>
-          <span class="lit y" style="left:65%;top:76%"></span>
-          <span class="lit c" style="left:48%;top:66%"></span>
-          <span class="lit b" style="left:50%;top:90%"></span>
-          <span class="lit r" style="left:18%;top:84%"></span>
-          <span class="lit y" style="left:80%;top:84%"></span>
-          <span class="ball pb" style="left:28%;top:72%"></span>
-          <span class="ball rb" style="left:50%;top:58%"></span>
-          <span class="ball gb" style="left:70%;top:78%"></span>
-        </div>
-        <div class="trunk"></div>
+        <svg viewBox="0 0 300 330">
+          <defs>
+            <linearGradient id="gT" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2fbe72"/>
+              <stop offset=".55" stop-color="#159155"/>
+              <stop offset="1" stop-color="#0b6b3c"/>
+            </linearGradient>
+            <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffbe8"/>
+              <stop offset=".55" stop-color="#ffd76e"/>
+              <stop offset="1" stop-color="#f5a623"/>
+            </linearGradient>
+            <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5a331b"/>
+              <stop offset=".45" stop-color="#8a5530"/>
+              <stop offset="1" stop-color="#6b3f22"/>
+            </linearGradient>
+            <radialGradient id="gR" cx="35%" cy="30%"><stop offset="0" stop-color="#ffb3bd"/><stop offset=".65" stop-color="#ff3b52"/><stop offset="1" stop-color="#a80f26"/></radialGradient>
+            <radialGradient id="gG" cx="35%" cy="30%"><stop offset="0" stop-color="#fff2c4"/><stop offset=".65" stop-color="#ffc42e"/><stop offset="1" stop-color="#c78a00"/></radialGradient>
+            <radialGradient id="gB" cx="35%" cy="30%"><stop offset="0" stop-color="#c9e6ff"/><stop offset=".65" stop-color="#2e8bff"/><stop offset="1" stop-color="#0f4fae"/></radialGradient>
+            <radialGradient id="gP" cx="35%" cy="30%"><stop offset="0" stop-color="#eed4ff"/><stop offset=".65" stop-color="#b45bff"/><stop offset="1" stop-color="#6d1fc7"/></radialGradient>
+
+            <clipPath id="c1"><path d="M150,30 C144,52 122,88 96,114 Q104,128 118,116 Q132,130 146,116 Q161,130 175,116 Q189,130 204,114 C178,88 156,52 150,30 Z"/></clipPath>
+            <clipPath id="c2"><path d="M150,86 C143,112 108,156 64,188 Q78,204 92,190 Q106,206 120,190 Q135,206 150,190 Q165,206 180,190 Q194,206 208,190 Q222,204 236,188 C192,156 157,112 150,86 Z"/></clipPath>
+            <clipPath id="c3"><path d="M150,148 C143,178 96,224 34,264 Q48,284 63,266 Q78,284 92,266 Q106,284 121,266 Q135,284 150,266 Q165,284 179,266 Q194,284 208,266 Q222,284 237,266 Q251,284 266,264 C204,224 157,178 150,148 Z"/></clipPath>
+          </defs>
+
+          <!-- ствол -->
+          <rect x="136" y="244" width="28" height="64" rx="5" fill="url(#gWood)"/>
+
+          <!-- нижний ярус -->
+          <g>
+            <path fill="url(#gT)" d="M150,148 C143,178 96,224 34,264 Q48,284 63,266 Q78,284 92,266 Q106,284 121,266 Q135,284 150,266 Q165,284 179,266 Q194,284 208,266 Q222,284 237,266 Q251,284 266,264 C204,224 157,178 150,148 Z"/>
+            <path class="snowline" clip-path="url(#c3)" d="M34,264 Q48,284 63,266 Q78,284 92,266 Q106,284 121,266 Q135,284 150,266 Q165,284 179,266 Q194,284 208,266 Q222,284 237,266 Q251,284 266,264"/>
+            <circle class="lit y" cx="90" cy="224" r="4.5" style="animation-delay:.2s"/>
+            <circle class="lit r" cx="120" cy="216" r="4.5" style="animation-delay:.7s"/>
+            <circle class="lit c" cx="150" cy="232" r="4.5" style="animation-delay:1.1s"/>
+            <circle class="lit b" cx="180" cy="216" r="4.5" style="animation-delay:.45s"/>
+            <circle class="lit y" cx="210" cy="224" r="4.5" style="animation-delay:1.35s"/>
+            <circle class="lit r" cx="150" cy="204" r="4.5" style="animation-delay:.9s"/>
+            <circle class="lit c" cx="70" cy="246" r="4.5" style="animation-delay:1.6s"/>
+            <circle class="lit b" cx="230" cy="246" r="4.5" style="animation-delay:.1s"/>
+            <circle class="lit y" cx="105" cy="248" r="4.5" style="animation-delay:.55s"/>
+            <circle class="lit r" cx="195" cy="248" r="4.5" style="animation-delay:1.45s"/>
+          </g>
+
+          <!-- средний ярус -->
+          <g>
+            <path fill="url(#gT)" d="M150,86 C143,112 108,156 64,188 Q78,204 92,190 Q106,206 120,190 Q135,206 150,190 Q165,206 180,190 Q194,206 208,190 Q222,204 236,188 C192,156 157,112 150,86 Z"/>
+            <path class="snowline" clip-path="url(#c2)" d="M64,188 Q78,204 92,190 Q106,206 120,190 Q135,206 150,190 Q165,206 180,190 Q194,206 208,190 Q222,204 236,188"/>
+            <circle class="lit r" cx="110" cy="160" r="4.5" style="animation-delay:.3s"/>
+            <circle class="lit y" cx="134" cy="152" r="4.5" style="animation-delay:1s"/>
+            <circle class="lit b" cx="150" cy="168" r="4.5" style="animation-delay:.15s"/>
+            <circle class="lit c" cx="166" cy="152" r="4.5" style="animation-delay:.8s"/>
+            <circle class="lit y" cx="190" cy="160" r="4.5" style="animation-delay:1.5s"/>
+            <circle class="lit r" cx="150" cy="140" r="4.5" style="animation-delay:.6s"/>
+            <circle class="lit b" cx="96" cy="176" r="4.5" style="animation-delay:1.2s"/>
+            <circle class="lit c" cx="204" cy="176" r="4.5" style="animation-delay:.4s"/>
+            <!-- шары на среднем ярусе -->
+            <g class="orn" style="animation-delay:0s">
+              <line x1="92" y1="190" x2="92" y2="202"/>
+              <circle cx="92" cy="211" r="8.5" fill="url(#gB)"/>
+              <circle cx="89" cy="208" r="2.6" fill="rgba(255,255,255,.85)"/>
+            </g>
+            <g class="orn" style="animation-delay:1.2s">
+              <line x1="150" y1="190" x2="150" y2="204"/>
+              <circle cx="150" cy="213" r="8.5" fill="url(#gP)"/>
+              <circle cx="147" cy="210" r="2.6" fill="rgba(255,255,255,.85)"/>
+            </g>
+            <g class="orn" style="animation-delay:.6s">
+              <line x1="208" y1="190" x2="208" y2="202"/>
+              <circle cx="208" cy="211" r="8.5" fill="url(#gR)"/>
+              <circle cx="205" cy="208" r="2.6" fill="rgba(255,255,255,.85)"/>
+            </g>
+          </g>
+
+          <!-- верхний ярус -->
+          <g>
+            <path fill="url(#gT)" d="M150,30 C144,52 122,88 96,114 Q104,128 118,116 Q132,130 146,116 Q161,130 175,116 Q189,130 204,114 C178,88 156,52 150,30 Z"/>
+            <path class="snowline" clip-path="url(#c1)" d="M96,114 Q104,128 118,116 Q132,130 146,116 Q161,130 175,116 Q189,130 204,114"/>
+            <circle class="lit y" cx="150" cy="66" r="4.5" style="animation-delay:.5s"/>
+            <circle class="lit r" cx="136" cy="86" r="4.5" style="animation-delay:1.15s"/>
+            <circle class="lit c" cx="164" cy="86" r="4.5" style="animation-delay:.25s"/>
+            <circle class="lit b" cx="124" cy="104" r="4.5" style="animation-delay:.95s"/>
+            <circle class="lit y" cx="176" cy="104" r="4.5" style="animation-delay:1.4s"/>
+            <!-- шары на верхнем ярусе -->
+            <g class="orn" style="animation-delay:.4s">
+              <line x1="118" y1="116" x2="118" y2="130"/>
+              <circle cx="118" cy="139" r="8.5" fill="url(#gR)"/>
+              <circle cx="115" cy="136" r="2.6" fill="rgba(255,255,255,.85)"/>
+            </g>
+            <g class="orn" style="animation-delay:1.6s">
+              <line x1="175" y1="116" x2="175" y2="130"/>
+              <circle cx="175" cy="139" r="8.5" fill="url(#gG)"/>
+              <circle cx="172" cy="136" r="2.6" fill="rgba(255,255,255,.85)"/>
+            </g>
+          </g>
+
+          <!-- звезда -->
+          <polygon class="starP" points="150,0 155.3,14.7 170.9,15.2 158.6,24.8 162.9,39.8 150,31 137.1,39.8 141.4,24.8 129.1,15.2 144.7,14.7"/>
+        </svg>
       </div>
       <div class="mound"></div>
       <span class="giftL">🎁</span>
@@ -444,7 +527,7 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
     </div>
 
     <h1><span class="gold">Новогодний<br>розыгрыш</span></h1>
-    <p class="lead">Оставь своё имя и <b>ближайший пункт выдачи</b> — и вступай в борьбу за подарок! 🎁<br>Участие бесплатное, праздник гарантирован.</p>
+    <p class="lead">Помощник Деда Мороза задаст <b>три вопроса</b> — ответь на них и вступай в борьбу за подарок! 🎁<br>Участие бесплатное, праздник гарантирован.</p>
 
     <div class="timer" id="timer">
       <div class="cell"><div class="num" id="t-d">00</div><div class="lab">дней</div></div>
@@ -472,42 +555,109 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
   </section>
 
   <section id="form">
-    <h2><span class="em">✍️</span> Заявка на участие</h2>
-    <p class="sub">Заполни поля ниже — это займёт меньше минуты</p>
+    <h2><span class="em">🎅</span> Заявка на участие</h2>
+    <p class="sub">Помощник Деда Мороза задаёт вопросы — отвечай по одному</p>
 
     <div class="card">
+      <div class="chat-head">
+        <div class="helper">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Помощник Деда Мороза">
+            <defs>
+              <radialGradient id="hBg" cx="50%" cy="35%"><stop offset="0" stop-color="#1d3a7d"/><stop offset="1" stop-color="#0d1b4a"/></radialGradient>
+              <linearGradient id="hHat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b7d"/><stop offset="1" stop-color="#d21f38"/></linearGradient>
+              <linearGradient id="hCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b6e"/><stop offset="1" stop-color="#c81b33"/></linearGradient>
+              <linearGradient id="hPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce8ff"/></linearGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#hBg)"/>
+            <!-- снежинки на фоне -->
+            <g fill="#9fd8ff" opacity=".5">
+              <circle cx="14" cy="20" r="2"/><circle cx="86" cy="16" r="2.4"/><circle cx="78" cy="66" r="1.8"/><circle cx="18" cy="72" r="1.6"/>
+            </g>
+            <!-- шубка -->
+            <path d="M22 100 C22 74 34 62 50 62 C66 62 78 74 78 100 Z" fill="url(#hCoat)"/>
+            <path d="M28 100 C28 80 37 68 50 68 C63 68 72 80 72 100 Z" fill="#ffffff" opacity=".18"/>
+            <!-- воротник-мех -->
+            <ellipse cx="50" cy="64" rx="20" ry="8" fill="#fff"/>
+            <!-- лицо -->
+            <circle cx="50" cy="46" r="17" fill="#ffe3cf"/>
+            <!-- ушки -->
+            <path d="M33 44 L27 38 L34 36 Z" fill="#ffe3cf"/>
+            <path d="M67 44 L73 38 L66 36 Z" fill="#ffe3cf"/>
+            <!-- глазки -->
+            <circle cx="44" cy="45" r="2.3" fill="#22315e"/>
+            <circle cx="56" cy="45" r="2.3" fill="#22315e"/>
+            <circle cx="44.8" cy="44.2" r=".8" fill="#fff"/>
+            <circle cx="56.8" cy="44.2" r=".8" fill="#fff"/>
+            <!-- улыбка и щёчки -->
+            <path d="M45 52 Q50 56 55 52" stroke="#c9506a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="38" cy="50" r="3.2" fill="#ffb3b3" opacity=".75"/>
+            <circle cx="62" cy="50" r="3.2" fill="#ffb3b3" opacity=".75"/>
+            <!-- колпак -->
+            <path d="M31 40 C31 22 42 12 55 13 C70 14 76 26 74 38 Z" fill="url(#hHat)"/>
+            <path d="M31 40 Q50 34 74 38 L74 43 Q50 39 31 45 Z" fill="#fff"/>
+            <circle cx="74" cy="15" r="7" fill="#fff"/>
+            <!-- блокнотик -->
+            <g transform="rotate(-8 70 80)">
+              <rect x="58" y="70" width="26" height="24" rx="3" fill="url(#hPad)" stroke="#9fb4de" stroke-width="1.5"/>
+              <g stroke="#8fb0e8" stroke-width="1.6" stroke-linecap="round">
+                <line x1="62" y1="77" x2="80" y2="77"/>
+                <line x1="62" y1="82" x2="80" y2="82"/>
+                <line x1="62" y1="87" x2="74" y2="87"/>
+              </g>
+              <rect x="66" y="67" width="10" height="5" rx="2" fill="#ffd76e"/>
+            </g>
+            <!-- карандаш -->
+            <g transform="rotate(35 66 74)">
+              <rect x="64" y="58" width="5" height="20" fill="#ffd76e"/>
+              <path d="M64 78 L66.5 84 L69 78 Z" fill="#f5c89a"/>
+              <path d="M65.6 81.5 L66.5 84 L67.4 81.5 Z" fill="#22315e"/>
+              <rect x="64" y="58" width="5" height="4" fill="#ff8f9d"/>
+            </g>
+          </svg>
+        </div>
+        <div class="bubble" id="bubble">
+          <span class="typing" id="typing"><span></span><span></span><span></span></span>
+          <span class="bubble-text" id="qText"></span>
+        </div>
+      </div>
+
+      <div class="prog" id="prog">Вопрос <b>1</b> из 3</div>
+
       <form id="joinForm" novalidate>
         <div class="field" id="f-name">
-          <label for="name">Твоё имя <small>(как тебя зовут в чате)</small></label>
-          <input type="text" id="name" name="name" placeholder="Например: Аня" maxlength="60" autocomplete="name">
-          <div class="err-msg">Введи имя 🙏</div>
+          <input type="text" id="name" name="name" placeholder="Например: Аня" maxlength="60" autocomplete="name" aria-label="Как вас зовут">
+          <div class="err-msg">Без имени никак — впишите хотя бы как зовут в чате 🙂</div>
         </div>
 
-        <div class="field" id="f-contact">
-          <label for="contact">Телеграм-ник <small>(чтобы связаться)</small></label>
-          <input type="text" id="contact" name="contact" placeholder="@nickname" maxlength="60">
-          <div class="err-msg">Укажи ник в Telegram 📲</div>
+        <div class="field" id="f-wish">
+          <textarea id="wish" name="wish" placeholder="Например: чтобы всегда хватало времени на друзей ❤️" maxlength="300" aria-label="Чего бы вы пожелали себе в 2027 году"></textarea>
+          <div class="err-msg">Ну хоть слово о пожелании! ✨</div>
+          <div class="hint">Загадывайте смелее — помощник всё запишет в блокнотик 📝</div>
         </div>
 
         <div class="field" id="f-pickup">
-          <label for="pickup">Ближайший пункт выдачи <small>(магазин + адрес)</small></label>
-          <select id="pickup" name="pickup">
+          <select id="pickup" name="pickup" aria-label="Магазин">
             <option value="Яндекс Маркет" selected>📦 Яндекс Маркет</option>
             <option value="Ozon">🟦 Ozon</option>
             <option value="Wildberries">🟪 Wildberries</option>
-            <option value="Другое">🏪 Другое</option>
+            <option value="Другое">🏪 Другое / не знаю</option>
           </select>
-          <textarea id="address" name="address" placeholder="Город, улица, дом / номер ПВЗ" maxlength="200" style="margin-top:10px"></textarea>
-          <div class="err-msg">Не забудь адрес пункта выдачи 📍</div>
+          <textarea id="address" name="address" placeholder="Город, улица, дом / номер ПВЗ (если не знаешь — так и напиши)" maxlength="200" style="margin-top:10px" aria-label="Адрес ПВЗ"></textarea>
+          <div class="err-msg">Укажите хотя бы город — а ПВЗ подберём 📍</div>
         </div>
 
-        <label class="check">
-          <input type="checkbox" id="agree">
-          <span>Я согласен с <a href="#rules">правилами розыгрыша</a> и хочу участвовать 🎄</span>
-        </label>
-        <div class="err-msg" id="agreeErr" style="margin:-16px 0 18px">Нужно согласиться с правилами</div>
+        <div class="final" id="f-final">
+          <label class="check" id="agreeLabel">
+            <input type="checkbox" id="agree">
+            <span>Я согласен с <a href="#rules">правилами розыгрыша</a> и хочу участвовать 🎄</span>
+          </label>
+          <button type="submit" class="btn" id="submitBtn" style="width:100%">🎁 Участвовать!</button>
+        </div>
 
-        <button type="submit" class="btn" id="submitBtn" style="width:100%">🎁 Участвовать!</button>
+        <div class="nav">
+          <button type="button" class="btn ghost small" id="backBtn">← Назад</button>
+          <button type="button" class="btn small" id="nextBtn">Далее →</button>
+        </div>
       </form>
     </div>
   </section>
@@ -516,7 +666,7 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
     <h2><span class="em">📜</span> Правила</h2>
     <p class="sub">Всё честно и прозрачно</p>
     <div class="rules">
-      <div class="rule"><span class="ic">1️⃣</span><div><h3>Заполни форму</h3><p>Имя, телеграм-ник и адрес ближайшего пункта выдачи — всё одним махом.</p></div></div>
+      <div class="rule"><span class="ic">1️⃣</span><div><h3>Ответь на вопросы</h3><p>Имя, пожелание на 2027 год и ближайший ПВЗ — тремя вопросами, как в чате.</p></div></div>
       <div class="rule"><span class="ic">2️⃣</span><div><h3>Дождись розыгрыша</h3><p>Победителей выберем случайным образом в день розыгрыша и объявим в чате.</p></div></div>
       <div class="rule"><span class="ic">3️⃣</span><div><h3>Забери подарок</h3><p>Приз отправим в указанный пункт выдачи — придёшь и заберёшь 🎁.</p></div></div>
       <div class="rule"><span class="ic">⚠️</span><div><h3>Нюансы</h3><p>Один участник — одна заявка. Участие бесплатное, покупка ничего не требует. Организатор оставляет за собой право уточнить детали в чате.</p></div></div>
@@ -535,7 +685,7 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
   <div class="modal">
     <div class="big">🎄</div>
     <h3>Заявка принята!</h3>
-    <p>Ты в списке участников! 🎉<br>Результаты объявим в чате. Удачи под ёлкой! 🍀</p>
+    <p>Помощник записал всё в блокнотик 📝<br>Ты в списке участников! Удачи под ёлкой! 🍀</p>
     <button class="btn" onclick="closeModal()">Ура, жду! ✨</button>
   </div>
 </div>

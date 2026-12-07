@@ -15,7 +15,6 @@
       const b = document.createElement("span");
       b.className = "bulb " + colors[i % colors.length];
       b.style.left = ((i + 0.5) * (100 / n)) + "%";
-      // волна: задержка растёт по очереди — свет «бежит» по гирлянде
       b.style.setProperty("--bd", ((i % 9) * 0.16).toFixed(2) + "s");
       g.appendChild(b);
     }
@@ -38,14 +37,14 @@
     }
   })();
 
-  /* ---------- снег: падает и тает в сугробе ---------- */
+  /* ---------- снег: падает и тает у сугроба ---------- */
   (function snow() {
     const c = document.getElementById("snow");
     if (!c) return;
     const ctx = c.getContext("2d");
     let W, H, flakes = [];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const DRIFT = 105; // высота сугроба: здесь снежинки тают
+    const DRIFT = 70; // у самой земли снежинка тает
 
     function resize() {
       W = c.width = window.innerWidth;
@@ -59,7 +58,7 @@
         sp: 0.5 + Math.random() * 1.5,
         dr: Math.random() * Math.PI * 2,
         o: 0.35 + Math.random() * 0.6,
-        melt: 0 // 0 = летит, >0 = тает
+        melt: 0
       };
     }
     function init() {
@@ -70,9 +69,7 @@
     function frame() {
       ctx.clearRect(0, 0, W, H);
       for (const f of flakes) {
-        if (f.melt === 0 && f.y > H - DRIFT - 10) {
-          f.melt = 1; // коснулась сугроба — начинает таять
-        }
+        if (f.melt === 0 && f.y > H - DRIFT) f.melt = 1;
         if (f.melt > 0) {
           f.melt += 0.08;
           f.r *= 0.94;
@@ -165,38 +162,132 @@
       .catch(() => {});
   })();
 
-  /* ---------- валидация и отправка формы ---------- */
-  const form = document.getElementById("joinForm");
-  const overlay = document.getElementById("overlay");
+  /* =========================================================
+     ДИАЛОГ С ПОМОЩНИКОМ ДЕДА МОРОЗА
+     ========================================================= */
+  const STEPS = [
+    {
+      q: "Привет! 🎅 Я — помощник Деда Мороза. Как вас зовут?",
+      field: "f-name",
+      prog: "Вопрос <b>1</b> из 3",
+      save: v => v.name
+    },
+    {
+      q: "Ох, как здорово! ✨ А чего бы вы пожелали себе в 2027 году?",
+      field: "f-wish",
+      prog: "Вопрос <b>2</b> из 3",
+      save: v => v.wish
+    },
+    {
+      q: "Записал в блокнотик 📝 Последний вопрос: какой ближайший к вам ПВЗ будет в период новогодних праздников?",
+      field: "f-pickup",
+      prog: "Вопрос <b>3</b> из 3",
+      save: v => v.pickup
+    },
+    {
+      q: "Всё записано! Осталось согласиться с правилами — и вы в списке участников 🎄",
+      field: "f-final",
+      prog: "Почти готово <b>✨</b>",
+      save: () => null
+    }
+  ];
 
-  function setErr(fieldId, on) {
-    const f = document.getElementById(fieldId);
-    if (f) f.classList.toggle("err", !!on);
+  let step = 0;
+  const form = document.getElementById("joinForm");
+  const bubble = document.getElementById("bubble");
+  const qText = document.getElementById("qText");
+  const typing = document.getElementById("typing");
+  const prog = document.getElementById("prog");
+  const nextBtn = document.getElementById("nextBtn");
+  const backBtn = document.getElementById("backBtn");
+  const overlay = document.getElementById("overlay");
+  let qTimer = null;
+
+  function showStep(i, instant) {
+    step = i;
+    const s = STEPS[i];
+
+    // переключение полей
+    document.querySelectorAll(".field, .final").forEach(el => el.classList.remove("on"));
+    const fld = document.getElementById(s.field);
+    if (fld) fld.classList.add("on");
+
+    prog.innerHTML = s.prog;
+    backBtn.style.visibility = i === 0 ? "hidden" : "visible";
+    nextBtn.style.display = i === STEPS.length - 1 ? "none" : "";
+    nextBtn.disabled = false;
+    nextBtn.textContent = "Далее →";
+
+    // «печатает» вопрос
+    qText.textContent = "";
+    typing.classList.add("on");
+    clearTimeout(qTimer);
+    const delay = instant ? 0 : 550 + Math.min(s.q.length * 12, 900);
+    qTimer = setTimeout(() => {
+      typing.classList.remove("on");
+      qText.textContent = s.q;
+      qText.style.animation = "none";
+      void qText.offsetWidth;      // перезапуск анимации появления
+      qText.style.animation = "";
+      const input = fld && fld.querySelector("input, textarea, select");
+      if (input && i < 3) input.focus({ preventScroll: true });
+    }, delay);
   }
 
+  function fail(fieldId, on) {
+    const f = document.getElementById(fieldId);
+    if (f) f.classList.toggle("err", !!on);
+    if (on) {
+      bubble.classList.remove("shake");
+      void bubble.offsetWidth;
+      bubble.classList.add("shake");
+    }
+  }
+
+  function validate(i) {
+    const name = form.name.value.trim();
+    const wish = form.wish.value.trim();
+    const address = form.address.value.trim();
+    if (i === 0) { fail("f-name", !name); return !!name; }
+    if (i === 1) { fail("f-wish", wish.length < 2); return wish.length >= 2; }
+    if (i === 2) { fail("f-pickup", !address); return !!address; }
+    return true;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (!validate(step)) return;
+    if (step < STEPS.length - 1) showStep(step + 1);
+  });
+  backBtn.addEventListener("click", () => {
+    if (step > 0) showStep(step - 1, true);
+  });
+
+  // Enter — вперёд (кроме textarea с Shift)
+  form.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && step < 3) {
+      e.preventDefault();
+      nextBtn.click();
+    }
+  });
+
+  ["name", "wish", "address"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", () => el.closest(".field").classList.remove("err"));
+  });
+  document.getElementById("agree").addEventListener("change", function () {
+    document.getElementById("agreeLabel").classList.toggle("err", !this.checked);
+  });
+
+  /* ---------- отправка ---------- */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const name = form.name.value.trim();
-    const contact = form.contact.value.trim();
-    const pickup = form.pickup.value;
-    const address = form.address.value.trim();
     const agree = document.getElementById("agree").checked;
-    const agreeErr = document.getElementById("agreeErr");
-
-    const bad = {
-      name: !name,
-      contact: !contact || contact.length < 3,
-      pickup: !address
-    };
-    setErr("f-name", bad.name);
-    setErr("f-contact", bad.contact);
-    setErr("f-pickup", bad.pickup);
-    agreeErr.style.display = agree ? "none" : "block";
-
-    if (bad.name || bad.contact || bad.pickup || !agree) {
-      const first = form.querySelector(".field.err input, .field.err textarea, .field.err select");
-      if (first) first.focus();
+    if (!agree) {
+      document.getElementById("agreeLabel").classList.add("err");
+      bubble.classList.remove("shake");
+      void bubble.offsetWidth;
+      bubble.classList.add("shake");
       return;
     }
 
@@ -205,29 +296,27 @@
     btn.textContent = "Отправляем… 🎅";
 
     const payload = {
-      name: name,
-      contact: contact,
-      pickup: pickup,
-      address: address,
+      name: form.name.value.trim(),
+      wish: form.wish.value.trim(),
+      pickup: form.pickup.value,
+      address: form.address.value.trim(),
       ts: new Date().toLocaleString("ru-RU")
     };
 
     if (!CFG.endpoint) {
-      // Режим демонстрации: приёмник ещё не настроен
       console.warn("config.js: не заполнен endpoint — заявка НЕ отправлена:", payload);
-      finish(form);
+      finish();
       return;
     }
 
     fetch(CFG.endpoint, {
       method: "POST",
-      // text/plain — чтобы браузер не спрашивал разрешение (CORS preflight)
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     })
       .then(r => r.json())
       .then(d => {
-        if (d && d.ok) finish(form);
+        if (d && d.ok) finish();
         else throw new Error(d && d.error);
       })
       .catch(() => {
@@ -237,15 +326,7 @@
       });
   });
 
-  ["name", "contact", "address"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener("input", () => el.closest(".field").classList.remove("err"));
-  });
-  document.getElementById("agree").addEventListener("change", function () {
-    document.getElementById("agreeErr").style.display = this.checked ? "none" : "block";
-  });
-
-  function finish(form) {
+  function finish() {
     const btn = document.getElementById("submitBtn");
     btn.disabled = false;
     btn.textContent = "🎁 Участвовать!";
@@ -254,6 +335,7 @@
     confetti(innerWidth / 2, innerHeight * 0.45);
     setTimeout(() => confetti(innerWidth * 0.2, innerHeight * 0.3), 350);
     setTimeout(() => confetti(innerWidth * 0.8, innerHeight * 0.3), 700);
+    showStep(0, true);
   }
 
   window.closeModal = function () {
@@ -261,4 +343,7 @@
     document.getElementById("form").scrollIntoView({ behavior: "smooth" });
   };
   overlay.addEventListener("click", e => { if (e.target === overlay) window.closeModal(); });
+
+  // старт диалога
+  showStep(0);
 })();

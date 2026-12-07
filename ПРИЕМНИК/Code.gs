@@ -27,25 +27,24 @@ function doPost(e) {
 
     // Заголовок — один раз, в самую первую строку
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(["Время", "Имя", "Телеграм", "Магазин", "Адрес пункта выдачи"]);
+      sheet.appendRow(["Время", "Имя", "Пожелание на 2027", "Магазин", "Адрес ПВЗ"]);
       sheet.getRange(1, 1, 1, 5).setFontWeight("bold");
     }
 
-    // Защита от дублей: тот же телеграм-ник не добавляем дважды
-    const contact = String(data.contact || "").trim().toLowerCase();
-    if (contact) {
-      const existing = sheet.getRange(1, 3, Math.max(sheet.getLastRow(), 1), 1).getValues();
+    // Защита от дублей: то же имя + тот же адрес не добавляем дважды
+    const key = (String(data.name || "") + "|" + String(data.address || "")).trim().toLowerCase();
+    if (key.trim() !== "|") {
+      const existing = sheet.getRange(1, 2, Math.max(sheet.getLastRow(), 1), 4).getValues();
       for (const row of existing) {
-        if (String(row[0]).trim().toLowerCase() === contact) {
-          return json({ ok: true, duplicate: true });
-        }
+        const k = (String(row[0]) + "|" + String(row[3])).trim().toLowerCase();
+        if (k === key) return json({ ok: true, duplicate: true });
       }
     }
 
     sheet.appendRow([
       data.ts || new Date().toLocaleString("ru-RU"),
       data.name || "",
-      data.contact || "",
+      data.wish || "",
       data.pickup || "",
       data.address || ""
     ]);
