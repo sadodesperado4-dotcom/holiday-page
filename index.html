@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Новогодний розыгрыш</title>
+<meta property="og:title" content="🎄 Новогодний розыгрыш — участвуй!">
+<meta property="og:description" content="Оставь имя и пункт выдачи — и поборись за подарок. С Новым годом!">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#050a1e;
+  --night2:#0b1436;
+  --ice:#9fd8ff;
+  --gold:#ffd76e;
+  --gold-deep:#f5a623;
+  --snow:#ffffff;
+  --red:#ff5b6e;
+  --green:#3ddc84;
+  --card:rgba(255,255,255,.07);
+  --card-border:rgba(255,255,255,.14);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',sans-serif;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(63,84,255,.28), transparent 60%),
+    radial-gradient(900px 600px at 10% 20%, rgba(0,200,255,.15), transparent 60%),
+    radial-gradient(1000px 800px at 50% 120%, rgba(61,220,132,.12), transparent 60%),
+    linear-gradient(180deg,var(--night),var(--night2) 60%,#08102e);
+  color:var(--snow);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== фон: северное сияние ===== */
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.aurora span{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;
+  animation:drift 18s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1){width:520px;height:260px;background:#2bd4ff;top:-60px;left:-80px}
+.aurora span:nth-child(2){width:460px;height:240px;background:#7a5bff;top:12%;right:-120px;animation-delay:-6s}
+.aurora span:nth-child(3){width:420px;height:220px;background:#3ddc84;bottom:8%;left:6%;animation-delay:-12s}
+@keyframes drift{from{transform:translateY(-18px) scale(1)}to{transform:translateY(22px) scale(1.12)}}
+
+/* ===== гирлянда ===== */
+.garland{position:fixed;top:0;left:0;right:0;height:36px;z-index:30;pointer-events:none}
+.garland .wire{position:absolute;top:6px;left:0;right:0;height:2px;background:rgba(255,255,255,.25)}
+.garland .bulb{
+  position:absolute;top:4px;width:14px;height:18px;border-radius:50% 50% 60% 60%;
+  transform-origin:top center;animation:sway 2.6s ease-in-out infinite;
+}
+.garland .bulb::after{content:'';position:absolute;top:-6px;left:50%;width:3px;height:7px;background:#888;transform:translateX(-50%)}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.b1{background:#ff5b6e;box-shadow:0 0 14px 4px rgba(255,91,110,.75);animation-name:sway,glow1}
+.b2{background:#ffd76e;box-shadow:0 0 14px 4px rgba(255,215,110,.75);animation-name:sway,glow2}
+.b3{background:#3ddc84;box-shadow:0 0 14px 4px rgba(61,220,132,.75);animation-name:sway,glow3}
+.b4{background:#5db6ff;box-shadow:0 0 14px 4px rgba(93,182,255,.75);animation-name:sway,glow4}
+@keyframes glow1,glow2,glow3,glow4{}
+.bulb{animation:sway 2.6s ease-in-out infinite, blink 1.4s steps(2,end) infinite}
+.b2{animation-delay:0s, .35s}
+.b3{animation-delay:0s, .7s}
+.b4{animation-delay:0s, 1.05s}
+@keyframes blink{0%,100%{filter:brightness(1)}50%{filter:brightness(1.7)}}
+
+/* ===== снег ===== */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
+
+/* ===== контент ===== */
+.wrap{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:90px 20px 60px}
+
+.hero{text-align:center;padding:34px 0 10px}
+.santa{font-size:64px;display:inline-block;animation:bounce 2.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+
+.badge{
+  display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:9px 20px;border-radius:999px;
+  background:rgba(255,215,110,.12);border:1px solid rgba(255,215,110,.45);color:var(--gold);
+  font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 0 24px rgba(255,215,110,.2);
+}
+h1{
+  font-family:'Unbounded',sans-serif;font-weight:900;margin-top:22px;line-height:1.08;
+  font-size:clamp(34px,7vw,62px);text-transform:uppercase;
+}
+h1 .gold{
+  background:linear-gradient(92deg,#fff 0%,var(--gold) 30%,#fff9e6 50%,var(--gold-deep) 75%,var(--gold) 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 4s linear infinite;
+}
+@keyframes shine{to{background-position:220% center}}
+.lead{margin-top:18px;font-size:clamp(16px,2.6vw,19px);color:#cfe0ff;line-height:1.6}
+.lead b{color:var(--gold)}
+
+/* ===== таймер ===== */
+.timer{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.timer .cell{
+  min-width:86px;background:var(--card);border:1px solid var(--card-border);border-radius:18px;
+  padding:14px 10px;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.timer .num{font-family:'Unbounded',sans-serif;font-size:32px;font-weight:900;color:var(--gold);line-height:1}
+.timer .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9fb4de;margin-top:6px}
+
+/* ===== кнопки ===== */
+.btn{
+  display:inline-block;border:0;cursor:pointer;font-family:'Unbounded',sans-serif;font-weight:700;
+  font-size:18px;padding:20px 46px;border-radius:999px;color:#2a1a00;text-decoration:none;text-align:center;
+  background:linear-gradient(135deg,#ffe9a8,var(--gold) 45%,var(--gold-deep));
+  box-shadow:0 12px 40px rgba(255,180,40,.45), inset 0 2px 0 rgba(255,255,255,.7);
+  transition:transform .18s ease, box-shadow .18s ease;position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-20deg);animation:gleam 3s ease-in-out infinite;
+}
+@keyframes gleam{0%{left:-80%}55%,100%{left:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 50px rgba(255,180,40,.6)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{
+  background:transparent;color:var(--ice);border:2px solid rgba(159,216,255,.5);box-shadow:none;
+}
+.btn.ghost::after{display:none}
+.cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ===== секции ===== */
+section{margin-top:70px}
+h2{
+  font-family:'Unbounded',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;
+  font-size:clamp(22px,4.4vw,32px);text-align:center;margin-bottom:8px;
+}
+h2 .em{display:inline-block;animation:wiggle 2.2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.sub{text-align:center;color:#9fb4de;margin-bottom:28px;font-size:15px}
+
+/* ===== форма ===== */
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid var(--card-border);border-radius:var(--radius);
+  padding:34px 30px;backdrop-filter:blur(14px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:-2px;border-radius:var(--radius);padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--a,0deg), transparent 0 70%, rgba(255,215,110,.9) 85%, transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 5s linear infinite;
+}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:8px;color:#dce8ff}
+.field label small{font-weight:600;color:#8fa6d4}
+.field input,.field select,.field textarea{
+  width:100%;padding:16px 18px;border-radius:16px;font-size:16px;font-family:'Manrope',sans-serif;
+  background:rgba(5,10,30,.65);border:2px solid rgba(255,255,255,.14);color:#fff;outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.field textarea{min-height:74px;resize:vertical}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23ffd76e' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,215,110,.18)
+}
+.field input::placeholder,.field textarea::placeholder{color:#6e82ad}
+.field.err input,.field.err textarea,.field.err select{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,91,110,.15)}
+.err-msg{display:none;color:var(--red);font-size:13px;margin-top:6px;font-weight:600}
+.field.err .err-msg{display:block}
+
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#b9c9ef;margin:6px 0 22px;cursor:pointer;line-height:1.5}
+.check input{width:22px;height:22px;accent-color:var(--gold);flex-shrink:0;margin-top:1px;cursor:pointer}
+.check a{color:var(--gold)}
+
+/* ===== правила ===== */
+.rules{display:grid;gap:14px}
+.rule{
+  display:flex;gap:16px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--card-border);border-radius:20px;padding:20px 20px;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.rule:hover{transform:translateX(6px);border-color:rgba(255,215,110,.5)}
+.rule .ic{font-size:30px;line-height:1;flex-shrink:0}
+.rule h3{font-family:'Unbounded',sans-serif;font-size:15px;margin-bottom:6px;color:var(--gold);font-weight:700}
+.rule p{font-size:14.5px;color:#c3d2f5;line-height:1.55}
+
+/* ===== призы ===== */
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gift{
+  text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:22px;
+  padding:26px 16px;transition:transform .25s ease;
+}
+.gift:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.gift .em{font-size:52px;display:block;animation:bounce 2.8s ease-in-out infinite}
+.gift:nth-child(2) .em{animation-delay:.4s}
+.gift:nth-child(3) .em{animation-delay:.8s}
+.gift h4{font-family:'Unbounded',sans-serif;font-size:15px;margin-top:14px}
+.gift p{font-size:13px;color:#9fb4de;margin-top:6px}
+
+/* ===== оверлей успеха ===== */
+.overlay{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(3,6,20,.86);backdrop-filter:blur(8px);padding:20px;
+}
+.overlay.on{display:flex;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  max-width:440px;width:100%;text-align:center;background:linear-gradient(160deg,#101a44,#0a1230);
+  border:1px solid rgba(255,215,110,.5);border-radius:28px;padding:44px 30px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .45s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .big{font-size:74px;animation:bounce 1.6s ease-in-out infinite}
+.modal h3{font-family:'Unbounded',sans-serif;font-size:24px;margin-top:14px;color:var(--gold)}
+.modal p{margin-top:12px;color:#c3d2f5;line-height:1.6;font-size:15px}
+.modal .btn{margin-top:26px;font-size:15px;padding:15px 34px}
+
+/* ===== счётчик участников ===== */
+.counter{
+  display:flex;justify-content:center;gap:8px;align-items:baseline;margin-top:26px;
+  color:#9fb4de;font-size:14px;
+}
+.counter b{font-family:'Unbounded',sans-serif;font-size:30px;color:var(--gold)}
+
+footer{margin-top:80px;text-align:center;color:#6e82ad;font-size:13px;line-height:1.7;padding-bottom:30px}
+footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10px;animation:blink 2s steps(2,end) infinite}
+
+@media (max-width:520px){
+  .wrap{padding-top:76px}
+  .card{padding:26px 18px}
+  .timer .cell{min-width:72px;padding:12px 8px}
+  .timer .num{font-size:26px}
+  .btn{width:100%;padding:18px 20px;font-size:16px}
+  .cta{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span></div>
+<canvas id="snow"></canvas>
+
+<div class="garland" id="garland"><div class="wire"></div></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="santa">🎅</span>
+    <div class="badge">✨ Только для своих · Новый 2027 ✨</div>
+    <h1><span class="gold">Новогодний<br>розыгрыш</span></h1>
+    <p class="lead">Оставь своё имя и <b>ближайший пункт выдачи</b> — и вступай в борьбу за подарок! 🎁<br>Участие бесплатное, праздник гарантирован.</p>
+
+    <div class="timer" id="timer">
+      <div class="cell"><div class="num" id="t-d">00</div><div class="lab">дней</div></div>
+      <div class="cell"><div class="num" id="t-h">00</div><div class="lab">часов</div></div>
+      <div class="cell"><div class="num" id="t-m">00</div><div class="lab">минут</div></div>
+      <div class="cell"><div class="num" id="t-s">00</div><div class="lab">секунд</div></div>
+    </div>
+
+    <div class="cta">
+      <a href="#form" class="btn">🎄 Принять участие</a>
+      <a href="#rules" class="btn ghost">Правила</a>
+    </div>
+
+    <div class="counter">Уже участвуют: <b id="cnt">—</b> 🎄</div>
+  </header>
+
+  <section id="gifts">
+    <h2><span class="em">🎁</span> Призы</h2>
+    <p class="sub">Три победителя — три подарка. Каждый шанс настоящий!</p>
+    <div class="gifts">
+      <div class="gift"><span class="em">🥇</span><h4>1 место</h4><p>Главный подарок розыгрыша</p></div>
+      <div class="gift"><span class="em">🥈</span><h4>2 место</h4><p>Второй сюрприз</p></div>
+      <div class="gift"><span class="em">🥉</span><h4>3 место</h4><p>Третий подарок</p></div>
+    </div>
+  </section>
+
+  <section id="form">
+    <h2><span class="em">✍️</span> Заявка на участие</h2>
+    <p class="sub">Заполни поля ниже — это займёт меньше минуты</p>
+
+    <div class="card">
+      <form id="joinForm" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">Твоё имя <small>(как тебя зовут в чате)</small></label>
+          <input type="text" id="name" name="name" placeholder="Например: Аня" maxlength="60" autocomplete="name">
+          <div class="err-msg">Введи имя 🙏</div>
+        </div>
+
+        <div class="field" id="f-contact">
+          <label for="contact">Телеграм-ник <small>(чтобы связаться)</small></label>
+          <input type="text" id="contact" name="contact" placeholder="@nickname" maxlength="60">
+          <div class="err-msg">Укажи ник в Telegram 📲</div>
+        </div>
+
+        <div class="field" id="f-pickup">
+          <label for="pickup">Ближайший пункт выдачи <small>(магазин + адрес)</small></label>
+          <select id="pickup" name="pickup">
+            <option value="Яндекс Маркет" selected>📦 Яндекс Маркет</option>
+            <option value="Ozon">🟦 Ozon</option>
+            <option value="Wildberries">🟪 Wildberries</option>
+            <option value="Другое">🏪 Другое</option>
+          </select>
+          <textarea id="address" name="address" placeholder="Город, улица, дом / номер ПВЗ" maxlength="200" style="margin-top:10px"></textarea>
+          <div class="err-msg">Не забудь адрес пункта выдачи 📍</div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="agree">
+          <span>Я согласен с <a href="#rules">правилами розыгрыша</a> и хочу участвовать 🎄</span>
+        </label>
+        <div class="err-msg" id="agreeErr" style="margin:-16px 0 18px">Нужно согласиться с правилами</div>
+
+        <button type="submit" class="btn" id="submitBtn" style="width:100%">🎁 Участвовать!</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2><span class="em">📜</span> Правила</h2>
+    <p class="sub">Всё честно и прозрачно</p>
+    <div class="rules">
+      <div class="rule"><span class="ic">1️⃣</span><div><h3>Заполни форму</h3><p>Имя, телеграм-ник и адрес ближайшего пункта выдачи — всё одним махом.</p></div></div>
+      <div class="rule"><span class="ic">2️⃣</span><div><h3>Дождись розыгрыша</h3><p>Победителей выберем случайным образом в день розыгрыша и объявим в чате.</p></div></div>
+      <div class="rule"><span class="ic">3️⃣</span><div><h3>Забери подарок</h3><p>Приз отправим в указанный пункт выдачи — придёшь и заберёшь 🎁.</p></div></div>
+      <div class="rule"><span class="ic">⚠️</span><div><h3>Нюансы</h3><p>Один участник — одна заявка. Участие бесплатное, покупка ничего не требует. Организатор оставляет за собой право уточнить детали в чате.</p></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="flakes">❄️ ✨ ❄️</span>
+    С Новым годом! 🥂<br>
+    Розыгрыш для друзей · 2026 → 2027
+  </footer>
+</div>
+
+<!-- окно успеха -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="big">🎄</div>
+    <h3>Заявка принята!</h3>
+    <p>Ты в списке участников! 🎉<br>Результаты объявим в чате. Удачи под ёлкой! 🍀</p>
+    <button class="btn" onclick="closeModal()">Ура, жду! ✨</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
