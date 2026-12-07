@@ -5,58 +5,89 @@
   "use strict";
   const CFG = window.RaffleConfig || {};
 
-  /* ---------- гирлянда: расставляем лампочки ---------- */
+  /* ---------- гирлянда: лампочки бегущей волной ---------- */
   (function garland() {
     const g = document.getElementById("garland");
     if (!g) return;
-    const colors = ["b1", "b2", "b3", "b4"];
-    const n = Math.max(8, Math.floor(window.innerWidth / 70));
+    const colors = ["b1", "b2", "b3", "b4", "b5"];
+    const n = Math.max(10, Math.floor(window.innerWidth / 56));
     for (let i = 0; i < n; i++) {
       const b = document.createElement("span");
       b.className = "bulb " + colors[i % colors.length];
       b.style.left = ((i + 0.5) * (100 / n)) + "%";
-      b.style.animationDelay = "0s, " + ((i % 4) * 0.35) + "s";
+      // волна: задержка растёт по очереди — свет «бежит» по гирлянде
+      b.style.setProperty("--bd", ((i % 9) * 0.16).toFixed(2) + "s");
       g.appendChild(b);
     }
   })();
 
-  /* ---------- снег на canvas ---------- */
+  /* ---------- звёздное мерцание фоном ---------- */
+  (function twinkles() {
+    const t = document.getElementById("twinkles");
+    if (!t) return;
+    const signs = ["✦", "✧", "·", "✦", "❄", "✧"];
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement("span");
+      s.textContent = signs[i % signs.length];
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.top = (Math.random() * 100) + "%";
+      s.style.fontSize = (9 + Math.random() * 14) + "px";
+      s.style.animationDelay = (Math.random() * 3.4).toFixed(2) + "s";
+      s.style.animationDuration = (2.4 + Math.random() * 2.6).toFixed(2) + "s";
+      t.appendChild(s);
+    }
+  })();
+
+  /* ---------- снег: падает и тает в сугробе ---------- */
   (function snow() {
     const c = document.getElementById("snow");
     if (!c) return;
     const ctx = c.getContext("2d");
     let W, H, flakes = [];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DRIFT = 105; // высота сугроба: здесь снежинки тают
 
     function resize() {
       W = c.width = window.innerWidth;
       H = c.height = window.innerHeight;
     }
-    function make() {
+    function make(atTop) {
       return {
         x: Math.random() * W,
-        y: Math.random() * H,
+        y: atTop ? -8 : Math.random() * (H - DRIFT),
         r: 1 + Math.random() * 3.5,
-        sp: 0.4 + Math.random() * 1.4,
+        sp: 0.5 + Math.random() * 1.5,
         dr: Math.random() * Math.PI * 2,
-        o: 0.35 + Math.random() * 0.6
+        o: 0.35 + Math.random() * 0.6,
+        melt: 0 // 0 = летит, >0 = тает
       };
     }
     function init() {
       resize();
-      const count = Math.min(140, Math.floor(W / 10));
-      flakes = Array.from({ length: count }, make);
+      const count = Math.min(150, Math.floor(W / 9));
+      flakes = Array.from({ length: count }, () => make(false));
     }
     function frame() {
       ctx.clearRect(0, 0, W, H);
       for (const f of flakes) {
-        f.y += f.sp;
-        f.dr += 0.01;
-        f.x += Math.sin(f.dr) * 0.6;
-        if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+        if (f.melt === 0 && f.y > H - DRIFT - 10) {
+          f.melt = 1; // коснулась сугроба — начинает таять
+        }
+        if (f.melt > 0) {
+          f.melt += 0.08;
+          f.r *= 0.94;
+          f.o *= 0.9;
+          f.y += 0.3;
+        } else {
+          f.y += f.sp;
+          f.dr += 0.01;
+          f.x += Math.sin(f.dr) * 0.6;
+          if (f.y > H + 6) Object.assign(f, make(true));
+        }
+        if (f.r < 0.35) Object.assign(f, make(true));
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,255,255," + f.o + ")";
+        ctx.fillStyle = "rgba(255,255,255," + f.o.toFixed(2) + ")";
         ctx.fill();
       }
       requestAnimationFrame(frame);
@@ -64,8 +95,7 @@
     init();
     window.addEventListener("resize", init);
     if (!reduced) frame();
-    else { // статичный снег для тех, кто просил без анимаций
-      ctx.clearRect(0, 0, W, H);
+    else {
       flakes.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fillStyle = "rgba(255,255,255," + f.o + ")"; ctx.fill(); });
     }
   })();
@@ -209,10 +239,7 @@
 
   ["name", "contact", "address"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("input", () => {
-      el.closest(".field").classList.remove("err");
-      if (id === "address") document.querySelector(".field.err");
-    });
+    if (el) el.addEventListener("input", () => el.closest(".field").classList.remove("err"));
   });
   document.getElementById("agree").addEventListener("change", function () {
     document.getElementById("agreeErr").style.display = this.checked ? "none" : "block";
