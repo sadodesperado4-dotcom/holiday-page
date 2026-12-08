@@ -4,9 +4,8 @@
 
 window.RaffleConfig = {
 
-  // Ссылка на «приёмник» заявок (Google Apps Script).
-  // Пока она пустая, заявки НЕ уходят — заполните её по инструкции!
-  endpoint: "",
+  // Ссылка на «приёмник» заявок (Google Apps Script), привязанный к таблице розыгрыша.
+  endpoint: "https://script.google.com/macros/s/AKfycbwZe0uYCdNgoUtnP1rMJ7g8xdMMVqP9_SHryrEsdpDGOL-e841gQUAv-mNUH7BkG5t7/exec",
 
   // Дата и время окончания приёма заявок (МСК, +03:00)
   deadline: "2026-12-31T23:59:00+03:00",
