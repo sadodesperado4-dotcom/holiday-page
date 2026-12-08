@@ -154,12 +154,17 @@
 
   /* ---------- счётчик участников ---------- */
   (function counter() {
+    const box = document.getElementById("counter");
     const el = document.getElementById("cnt");
-    if (!el || !CFG.endpoint) return;
+    if (!box || !el) return;
+    if (!CFG.endpoint) { box.style.display = "none"; return; } // приёмник не настроен — не дурачимся
     fetch(CFG.endpoint + "?action=count")
       .then(r => r.json())
-      .then(d => { if (d && typeof d.count === "number") el.textContent = d.count; })
-      .catch(() => {});
+      .then(d => {
+        if (d && typeof d.count === "number") el.textContent = d.count;
+        else box.style.display = "none";
+      })
+      .catch(() => { box.style.display = "none"; });
   })();
 
   /* =========================================================
@@ -179,7 +184,7 @@
       save: v => v.wish
     },
     {
-      q: "Записал в блокнотик 📝 Последний вопрос: какой ближайший к вам ПВЗ будет в период новогодних праздников?",
+      q: "Записал в блокнотик 📝 Последний вопрос: какой адрес у ближайшего к вам ПВЗ в период новогодних праздников?",
       field: "f-pickup",
       prog: "Вопрос <b>3</b> из 3",
       save: v => v.pickup
