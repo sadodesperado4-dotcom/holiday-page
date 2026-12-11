@@ -7,8 +7,9 @@ window.RaffleConfig = {
   // Ссылка на «приёмник» заявок (Google Apps Script), привязанный к таблице розыгрыша.
   endpoint: "https://script.google.com/macros/s/AKfycbwZe0uYCdNgoUtnP1rMJ7g8xdMMVqP9_SHryrEsdpDGOL-e841gQUAv-mNUH7BkG5t7/exec",
 
-  // Дата и время окончания приёма заявок (МСК, +03:00)
-  deadline: "2026-12-31T23:59:00+03:00",
+  // Дата и время окончания приёма заявок (МСК, +03:00).
+  // Приём — до 24 декабря включительно, розыгрыш — 25 декабря.
+  deadline: "2026-12-24T23:59:59+03:00",
 
   // Сколько мест разыгрывается (для счётчика правил)
   prizes: 3

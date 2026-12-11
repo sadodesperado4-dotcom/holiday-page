@@ -185,6 +185,9 @@ h1 .gold{
 }
 .timer .num{font-family:'Unbounded',sans-serif;font-size:32px;font-weight:900;color:var(--gold);line-height:1}
 .timer .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9fb4de;margin-top:6px}
+.timer-note{margin-top:14px;font-size:14px;color:#b9c8ea}
+.timer-note b{color:var(--gold);font-weight:700}
+.timer.closed .cell{opacity:.55}
 
 /* ===== кнопки ===== */
 .btn{
@@ -572,6 +575,7 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
       <div class="cell"><div class="num" id="t-m">00</div><div class="lab">минут</div></div>
       <div class="cell"><div class="num" id="t-s">00</div><div class="lab">секунд</div></div>
     </div>
+    <p class="timer-note" id="timerNote">Приём заявок — до <b>24 декабря включительно</b> · Розыгрыш — <b>25 декабря</b> 🎄</p>
 
     <div class="cta">
       <a href="#form" class="btn">🎄 Принять участие</a>
@@ -826,8 +830,8 @@ footer .flakes{font-size:20px;letter-spacing:12px;display:block;margin-bottom:10
     <h2><span class="em">📜</span> Правила</h2>
     <p class="sub">Всё честно и прозрачно</p>
     <div class="rules">
-      <div class="rule"><span class="ic">1️⃣</span><div><h3>Ответь на вопросы</h3><p>Имя, пожелание на 2027 год и адрес ближайшего ПВЗ — три коротких вопроса.</p></div></div>
-      <div class="rule"><span class="ic">2️⃣</span><div><h3>Дождись розыгрыша</h3><p>Победителей выберем случайным образом в день розыгрыша и объявим в чате.</p></div></div>
+      <div class="rule"><span class="ic">1️⃣</span><div><h3>Ответь на вопросы</h3><p>Имя, пожелание на 2027 год и адрес ближайшего ПВЗ — три коротких вопроса. Приём заявок — <b>до 24 декабря включительно</b>.</p></div></div>
+      <div class="rule"><span class="ic">2️⃣</span><div><h3>Дождись розыгрыша</h3><p>Победителей выберем случайным образом <b>25 декабря</b> и объявим в чате.</p></div></div>
       <div class="rule"><span class="ic">3️⃣</span><div><h3>Забери подарок</h3><p>Приз отправим в указанный пункт выдачи — придёшь и заберёшь 🎁.</p></div></div>
       <div class="rule"><span class="ic">⚠️</span><div><h3>Нюансы</h3><p>Один участник — одна заявка. Участие бесплатное. Организатор оставляет за собой право уточнить детали в чате.</p></div></div>
     </div>

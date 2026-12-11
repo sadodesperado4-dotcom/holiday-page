@@ -4,6 +4,18 @@
 (function () {
   "use strict";
   const CFG = window.RaffleConfig || {};
+  const DEADLINE = new Date(CFG.deadline || "2026-12-24T23:59:59+03:00").getTime();
+  let entriesClosed = false;
+  function closeEntries() {
+    if (entriesClosed) return;
+    entriesClosed = true;
+    const timer = document.getElementById("timer");
+    if (timer) timer.classList.add("closed");
+    const note = document.getElementById("timerNote");
+    if (note) note.innerHTML = "Приём заявок завершён 🎄 Победителей объявим <b>25 декабря</b> в чате.";
+    const btn = document.getElementById("submitBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "Приём заявок закрыт"; }
+  }
 
   /* ---------- гирлянда: лампочки бегущей волной ---------- */
   (function garland() {
@@ -99,18 +111,19 @@
 
   /* ---------- таймер обратного отсчёта ---------- */
   (function countdown() {
-    const end = new Date(CFG.deadline || "2026-12-31T23:59:00+03:00").getTime();
     const el = { d: t("t-d"), h: t("t-h"), m: t("t-m"), s: t("t-s") };
     function t(id) { return document.getElementById(id); }
     function pad(n) { return String(n).padStart(2, "0"); }
     function tick() {
-      let diff = Math.max(0, end - Date.now());
+      const left = DEADLINE - Date.now();
+      let diff = Math.max(0, left);
       const d = Math.floor(diff / 86400000); diff -= d * 86400000;
       const h = Math.floor(diff / 3600000); diff -= h * 3600000;
       const m = Math.floor(diff / 60000); diff -= m * 60000;
       const s = Math.floor(diff / 1000);
       el.d.textContent = pad(d); el.h.textContent = pad(h);
       el.m.textContent = pad(m); el.s.textContent = pad(s);
+      if (left <= 0) closeEntries();
     }
     tick();
     setInterval(tick, 1000);
@@ -286,6 +299,8 @@
   /* ---------- отправка ---------- */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+
+    if (Date.now() >= DEADLINE) { closeEntries(); return; }
 
     const agree = document.getElementById("agree").checked;
     if (!agree) {
