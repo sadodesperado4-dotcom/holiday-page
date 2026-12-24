@@ -548,8 +548,8 @@
     if (!dlg) return;
     var pod = $('#nyPodium', dlg);
     pod.innerHTML =
-      cardHtml('ny-silver', '2 место', '2', WIN.second, 0) +
-      cardHtml('ny-gold', '1 место', '1', WIN.first, 1) +
+      cardHtml('ny-gold', '1 место', '1', WIN.first, 0) +
+      cardHtml('ny-silver', '2 место', '2', WIN.second, 1) +
       cardHtml('ny-bronze', '3 место', '3', WIN.third, 2);
     dlg.classList.add('show-board');
     var inner = $('#nyBoardInner', dlg);
