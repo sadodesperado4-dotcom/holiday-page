@@ -41,7 +41,7 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   function fmtTomsk(ts) {
-    if (isNaN(ts)) return '25 декабря в 15:00';
+    if (isNaN(ts)) return '25 декабря в 14:00';
     var d = new Date(ts + 7 * 3600 * 1000);
     return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' в ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
   }

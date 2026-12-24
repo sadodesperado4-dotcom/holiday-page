@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const CFG = window.RaffleConfig || {};
-  const DEADLINE = new Date(CFG.deadline || "2026-12-24T23:59:59+03:00").getTime();
+  const DEADLINE = new Date(CFG.deadline || "2026-12-24T23:59:59+07:00").getTime();
   let entriesClosed = false;
   function closeEntries() {
     if (entriesClosed) return;
@@ -12,7 +12,7 @@
     const timer = document.getElementById("timer");
     if (timer) timer.classList.add("closed");
     const note = document.getElementById("timerNote");
-    if (note) note.innerHTML = "Приём заявок завершён 🎄 Итоги — <b>25 декабря в 15:00</b> (Томск).";
+    if (note) note.innerHTML = "Приём заявок завершён 🎄 Итоги — <b>25 декабря в 14:00</b> (Томск).";
     const btn = document.getElementById("submitBtn");
     if (btn) { btn.disabled = true; btn.textContent = "Приём заявок закрыт"; }
   }
