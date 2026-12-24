@@ -1,5 +1,5 @@
 /* ============================================================
-   Результаты розыгрыша: кнопка «Результаты», экран тишины,
+   Результаты розыгрыша: кнопка «Результаты», экран «Время тишины»,
    кинозал с 3D-роликом и новогодняя доска победителей.
    Палитра: изумрудный бархат, бордо, золото. Шрифты — OFL (local).
    ============================================================ */
@@ -24,12 +24,18 @@ body.ny-results-mode .ny-hero-slot{margin-top:20px}
 .ny-overline::before,.ny-overline::after{content:'✦';font-size:10px;color:#ffd76e;opacity:.85;letter-spacing:0}
 
 /* ================== Большая новогодняя кнопка «Результаты» ================== */
-.ny-result-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ny-result-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:16px;margin-top:-16px}
 .ny-result-wrap::before{
   content:'';position:absolute;left:50%;top:50%;width:min(520px,88vw);height:160px;transform:translate(-50%,-50%);
   background:radial-gradient(ellipse at center, rgba(255,203,92,.34) 0%, rgba(20,120,76,.20) 45%, transparent 72%);
   filter:blur(26px);z-index:-1;pointer-events:none;animation:nyBreath 4.6s ease-in-out infinite
 }
+/* мишура-«корона» над кнопкой и бусы по нижнему краю */
+.ny-rb-crest{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:min(452px,96vw);height:52px;pointer-events:none;z-index:5;filter:drop-shadow(0 5px 5px rgba(0,0,0,.48))}
+.ny-rb-crest svg{display:block;width:100%;height:100%;overflow:visible}
+.ny-rb-beads{position:absolute;left:15%;right:15%;bottom:6px;height:6px;z-index:3;pointer-events:none;opacity:.92;
+  background-image:radial-gradient(circle,#fff8dc 0 1.5px,#e2a52f 1.8px 3.1px,rgba(120,76,12,.9) 3.3px 3.9px,transparent 4.1px);
+  background-size:11px 6px;background-repeat:repeat-x;background-position:center}
 .ny-results-btn{
   position:relative;isolation:isolate;overflow:hidden;cursor:pointer;border:0;outline:none;
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
@@ -84,7 +90,7 @@ body.ny-results-mode .ny-hero-slot{margin-top:20px}
 .ny-results-btn:focus-visible{outline:2px solid #ffe9ad;outline-offset:6px}
 .ny-result-hint{margin:0;font:600 13px/1.5 'Manrope',sans-serif;color:#c3d8ca;opacity:.85;text-align:center;max-width:440px}
 
-/* ================== Экран «Сутки тишины» ================== */
+/* ================== Экран «Время тишины» ================== */
 .ny-quiet{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;box-sizing:border-box;
   background:
     radial-gradient(1100px 640px at 50% -8%, #164a35 0%, transparent 62%),
@@ -120,6 +126,10 @@ body.ny-results-mode .ny-hero-slot{margin-top:20px}
   background:linear-gradient(140deg,rgba(255,240,190,.55),transparent 28%,transparent 70%,rgba(255,215,120,.35));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .ny-q-flake{font-size:30px;line-height:1;color:#ffe6a6;text-shadow:0 0 22px rgba(255,210,100,.75);display:inline-block;animation:nySpin 14s linear infinite}
+.ny-q-tinsel{position:absolute;top:-18px;width:200px;height:112px;z-index:5;pointer-events:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+.ny-q-tinsel.l{left:-18px}
+.ny-q-tinsel.r{right:-18px;transform:scaleX(-1)}
+.ny-q-tinsel svg{display:block;width:100%;height:100%;overflow:visible}
 .ny-q-overline{margin-top:10px;font:700 11px/1.4 'Manrope',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#bfe0cd}
 .ny-quiet-card h1{margin:8px 0 10px;font-family:'Ruslan Display','Unbounded',serif;font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:.01em;
   background:linear-gradient(180deg,#fffbe6 0%,#ffe9a3 30%,#f3c85c 56%,#cf9a25 78%,#a06f16 100%);
@@ -132,7 +142,16 @@ body.ny-results-mode .ny-hero-slot{margin-top:20px}
 .ny-clock .v{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(26px,5.4vw,36px);line-height:1;color:#ffe08a;text-shadow:0 0 18px rgba(255,205,90,.45)}
 .ny-clock .l{margin-top:6px;font:700 9.5px/1 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a9c6b5}
 .ny-q-note{margin:14px auto 0;max-width:430px;font:600 12.5px/1.55 'Manrope',sans-serif;color:#9fbfae}
-.ny-q-gate{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ny-q-gate{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.ny-q-gate .ny-result-wrap{width:100%;max-width:430px;padding-top:14px;margin-top:-14px}
+.ny-q-gate .ny-results-btn{min-width:0;width:100%;padding:16px 30px 20px}
+.ny-q-gate .ny-rb-crest{width:100%;height:46px}
+.ny-q-gate .ny-rb-title{font-size:clamp(26px,7.2vw,42px)}
+.ny-q-gate .ny-rb-kicker{font-size:9.5px;letter-spacing:.2em;white-space:nowrap}
+.ny-q-gate .ny-rb-flake{font-size:18px}
+.ny-q-gate .ny-rb-flake.l{left:12px}
+.ny-q-gate .ny-rb-flake.r{right:12px}
+.ny-q-gate .ny-rb-beads{left:10%;right:10%}
 .ny-quiet-card.is-gate .ny-clock{display:none}
 .ny-quiet-card.is-gate .ny-q-note{display:none}
 
@@ -154,6 +173,11 @@ dialog.ny-theater[open]{animation:nyDlgIn .35s ease both}
 .ny-screen::before,.ny-screen::after{content:'✦';position:absolute;z-index:3;font-size:14px;color:#fff3c8;text-shadow:0 0 10px rgba(255,215,120,.9)}
 .ny-screen::before{left:-5px;top:-7px}
 .ny-screen::after{right:-5px;bottom:-7px}
+.ny-screen-decor{position:absolute;inset:0;z-index:6;pointer-events:none}
+.ny-screen-decor span{position:absolute;top:-16px;width:118px;height:80px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
+.ny-screen-decor span.l{left:-18px}
+.ny-screen-decor span.r{right:-18px;transform:scaleX(-1)}
+.ny-screen-decor svg{display:block;width:100%;height:100%;overflow:visible}
 .ny-video{display:block;width:min(1120px,92vw,calc((100vh - 190px) * 16 / 9));max-width:100%;aspect-ratio:16/9;height:auto;border-radius:16px;background:#020403;cursor:pointer;outline:none}
 .ny-stage-hint{margin:0;font:600 12px/1.4 'Manrope',sans-serif;color:#a9c4b3;letter-spacing:.02em;opacity:.85}
 .ny-theater-bar{position:absolute;top:16px;right:16px;z-index:10;display:flex;gap:10px}
@@ -176,6 +200,11 @@ dialog.ny-theater[open]{animation:nyDlgIn .35s ease both}
 .ny-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .ny-board-lights{position:absolute;left:0;right:0;top:0;height:96px;z-index:1;pointer-events:none}
 .ny-board-lights svg{position:absolute;inset:0;width:100%;height:100%}
+.ny-board-decor{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ny-bd-corner{position:absolute;top:-8px;width:clamp(190px,19vw,340px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.ny-bd-corner.l{left:-10px}
+.ny-bd-corner.r{right:-10px;transform:scaleX(-1)}
+.ny-bd-corner svg{display:block;width:100%;height:auto;overflow:visible}
 .ny-board-inner{position:relative;z-index:2;height:100%;overflow-y:auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,5.2vh,64px) 18px clamp(22px,4vh,44px);gap:0}
 .ny-b-overline{display:inline-flex;align-items:center;gap:12px;font:700 11.5px/1.4 'Manrope',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#ffe7ab;text-shadow:0 0 16px rgba(255,200,90,.4)}
 .ny-b-overline::before,.ny-b-overline::after{content:'✦';font-size:10px;color:#ffd76e}
@@ -191,13 +220,19 @@ dialog.ny-theater[open]{animation:nyDlgIn .35s ease both}
 .ny-flourish b{font-size:15px;font-weight:400;text-shadow:0 0 14px rgba(255,215,120,.6)}
 
 .ny-podium{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.8vw,24px);width:100%;max-width:1140px;margin:clamp(12px,2.4vh,28px) auto 0}
-.ny-card{position:relative;flex:1 1 0;min-width:0;max-width:330px;min-height:322px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-sizing:border-box;padding:24px 16px 22px;border-radius:26px;overflow:hidden;isolation:isolate;
+.ny-card{position:relative;flex:1 1 0;min-width:0;max-width:330px;min-height:322px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-sizing:border-box;padding:24px 16px 36px;border-radius:26px;overflow:hidden;isolation:isolate;
   opacity:0;transform:translateY(48px) scale(.93);
   animation:nyCardRise 1.05s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.42s + var(--i) * .16s)}
 .ny-card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;padding:1.6px;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .ny-card::after{content:'';position:absolute;top:-30%;bottom:-30%;left:0;width:36%;pointer-events:none;z-index:0;background:linear-gradient(100deg,transparent,rgba(255,252,230,.18) 50%,transparent);transform:translateX(-260%) skewX(-18deg);animation:nyCardShine 6.5s cubic-bezier(.16,1,.3,1) infinite;animation-delay:calc(1.4s + var(--i) * .25s)}
 .ny-card > *{position:relative;z-index:1}
+.ny-card > .ny-card-decor{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ny-cd-corner{position:absolute;top:-3px;width:118px;height:78px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.ny-cd-corner.l{left:-4px}
+.ny-cd-corner.r{right:-4px;transform:scaleX(-1)}
+.ny-cd-corner svg,.ny-cd-bottom svg{display:block;width:100%;height:100%;overflow:visible}
+.ny-cd-bottom{position:absolute;left:4px;right:4px;bottom:-2px;height:38px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .ny-medal{position:relative;width:96px;height:118px;margin:0 auto 4px}
 .ny-medal .disc{position:absolute;left:50%;top:0;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
   font-family:'Yeseva One','Unbounded',serif;font-size:40px;line-height:1;padding-bottom:2px;box-sizing:border-box;
@@ -210,7 +245,7 @@ dialog.ny-theater[open]{animation:nyDlgIn .35s ease both}
 .ny-card-orn{margin-top:8px;font-size:14px;letter-spacing:.4em;opacity:.8;padding-left:.4em}
 
 /* золото */
-.ny-gold{margin-bottom:30px;flex:1.18 1 0;max-width:372px;min-height:356px;padding-top:34px;padding-bottom:28px;
+.ny-gold{margin-bottom:30px;flex:1.18 1 0;max-width:372px;min-height:356px;padding-top:34px;padding-bottom:38px;
   background:
     radial-gradient(130% 90% at 50% 0%, rgba(255,220,130,.25), transparent 56%),
     linear-gradient(180deg,#165a3c 0%,#0b3726 54%,#062014 100%);
@@ -272,8 +307,10 @@ dialog.ny-theater[open]{animation:nyDlgIn .35s ease both}
 @media (max-width:820px){
   .ny-board-inner{justify-content:flex-start;padding-top:44px}
   .ny-podium{flex-direction:column;align-items:stretch;gap:12px;max-width:460px;margin-top:18px}
-  .ny-card{flex:none;max-width:none;min-height:0;padding:16px 18px;display:grid;grid-template-columns:74px 1fr;column-gap:14px;text-align:left;align-items:center;border-radius:22px}
-  .ny-gold{order:-1;margin-bottom:0;padding:18px;flex:none;min-height:0}
+  .ny-card{flex:none;max-width:none;min-height:0;padding:14px 18px 26px;display:grid;grid-template-columns:74px 1fr;column-gap:14px;text-align:left;align-items:center;border-radius:22px}
+  .ny-gold{order:-1;margin-bottom:0;padding:16px 18px 28px;flex:none;min-height:0}
+  .ny-cd-corner{display:none}
+  .ny-cd-bottom{left:8px;right:8px;bottom:0;height:28px}
   .ny-gold .ny-medal{width:74px;height:92px;margin:0}
   .ny-gold .ny-medal .disc{width:64px;height:64px;font-size:32px}
   .ny-gold .ny-medal .rib{top:46px;width:20px;height:44px}
@@ -293,9 +330,17 @@ dialog.ny-theater[open]{animation:nyDlgIn .35s ease both}
   .ny-video{width:min(1120px,96vw,calc((100vh - 190px) * 16 / 9))}
   .ny-theater-bar{top:10px;right:10px}
   .ny-round-btn{width:40px;height:40px;font-size:15px}
-  .ny-results-btn{padding:18px 46px 20px}
+  .ny-results-btn{padding:18px 46px 22px}
   .ny-rb-flake.l{left:14px}.ny-rb-flake.r{right:14px}
+  .ny-rb-crest{height:46px;width:min(430px,98vw)}
+  .ny-q-tinsel{width:148px;height:88px;top:-12px}
+  .ny-q-tinsel.l{left:-12px}.ny-q-tinsel.r{right:-12px}
+  .ny-screen-decor span{width:88px;height:60px;top:-12px}
+  .ny-screen-decor span.l{left:-12px}.ny-screen-decor span.r{right:-12px}
+  .ny-bd-corner{width:clamp(86px,24vw,150px);top:-6px}
   .ny-quiet-card{padding:30px 20px 26px}
+  .ny-quiet-card.is-gate{padding:28px 22px 26px}
+  .ny-q-gate .ny-results-btn{padding:15px 26px 19px}
   .ny-clock{gap:8px}
   .ny-clock .u{min-width:68px;padding:10px 6px 9px}
 }
@@ -303,7 +348,9 @@ dialog.ny-theater[open]{animation:nyDlgIn .35s ease both}
   .ny-b-title{font-size:clamp(34px,6vh,72px)}
   .ny-name{font-size:clamp(26px,2.8vw,38px)}
   .ny-gold .ny-name{font-size:clamp(30px,3.3vw,46px)}
-  .ny-card{padding-top:18px;padding-bottom:16px}
+  .ny-card{padding-top:18px;padding-bottom:30px}
+  .ny-gold{padding-bottom:32px}
+  .ny-cd-bottom{height:30px;bottom:0}
   .ny-medal{width:82px;height:100px}
   .ny-medal .disc{width:72px;height:72px;font-size:36px}
   .ny-medal .rib{top:52px;height:44px}
