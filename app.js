@@ -12,7 +12,7 @@
     const timer = document.getElementById("timer");
     if (timer) timer.classList.add("closed");
     const note = document.getElementById("timerNote");
-    if (note) note.innerHTML = "Приём заявок завершён 🎄 Итоги — <b>25 декабря в 14:00</b>.";
+    if (note) note.innerHTML = "Приём заявок завершён 🎄 Итоги — <b>25 декабря в 15:00</b> (Томск).";
     const btn = document.getElementById("submitBtn");
     if (btn) { btn.disabled = true; btn.textContent = "Приём заявок закрыт"; }
   }
